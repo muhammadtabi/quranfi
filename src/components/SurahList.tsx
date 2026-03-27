@@ -1,33 +1,36 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { fetchSurahs } from '../utils/api';
 
-const SurahList = () => {
-  const [surahs, setSurahs] = useState<any[]>([]);
+type SurahListProps = {
+  initialSurahs: Array<{
+    number: number;
+    surahName: string;
+    surahNameArabic: string;
+    surahNameTranslation: string;
+    numberOfAyahs?: number;
+    revelationType?: 'Meccan' | 'Medinan';
+  }>;
+};
+
+const SurahList = ({ initialSurahs }: SurahListProps) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [revelationFilter, setRevelationFilter] = useState<'All' | 'Meccan' | 'Medinan'>('All');
 
-  useEffect(() => {
-    const loadSurahs = async () => {
-      const data = await fetchSurahs();
-      setSurahs(data);
-    };
-    loadSurahs();
-  }, []);
-
-  const filteredSurahs = surahs.filter((surah) => {
-    const searchLower = searchTerm.toLowerCase();
-    const matchesSearch =
-      surah.surahName.toLowerCase().includes(searchLower) ||
-      surah.surahNameArabic.includes(searchTerm) ||
-      surah.surahNameTranslation.toLowerCase().includes(searchLower) ||
-      surah.number.toString().includes(searchTerm);
-    const matchesRevelation =
-      revelationFilter === 'All' || surah.revelationType === revelationFilter;
-    return matchesSearch && matchesRevelation;
-  });
+  const filteredSurahs = useMemo(() => {
+    return initialSurahs.filter((surah) => {
+      const searchLower = searchTerm.toLowerCase();
+      const matchesSearch =
+        surah.surahName.toLowerCase().includes(searchLower) ||
+        surah.surahNameArabic.includes(searchTerm) ||
+        surah.surahNameTranslation.toLowerCase().includes(searchLower) ||
+        surah.number.toString().includes(searchTerm);
+      const matchesRevelation =
+        revelationFilter === 'All' || surah.revelationType === revelationFilter;
+      return matchesSearch && matchesRevelation;
+    });
+  }, [initialSurahs, searchTerm, revelationFilter]);
 
   return (
     <div className="p-4">

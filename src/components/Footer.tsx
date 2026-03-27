@@ -1,5 +1,5 @@
 
-import { FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
   return (
@@ -74,7 +74,7 @@ const Footer = () => {
           {/* Right Section: Social Media Links */}
           <div className="flex justify-center space-x-4">
             <a
-              href="https://github.com/EasyCanadianGamer/quranify"
+              href="https://github.com/muhammadtabi"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-blue-700 dark:hover:text-blue-400"
@@ -82,15 +82,7 @@ const Footer = () => {
               <FaGithub size={20} />
             </a>
             <a
-              href="https://x.com/C_G_2_3"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-blue-700 dark:hover:text-blue-400"
-            >
-              <FaTwitter size={20} />
-            </a>
-            <a
-              href="https://linkedin.com/in/eyadm"
+              href="https://www.linkedin.com/in/-tayyaab/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-blue-700 dark:hover:text-blue-400"

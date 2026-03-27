@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import { AiOutlineClose } from "react-icons/ai";
-import { FaHome, FaBookmark, FaPray, FaRoad, FaInfoCircle, FaBookOpen } from "react-icons/fa";
+import { FaHome, FaBookmark, FaPray, FaRoad, FaInfoCircle, FaBookOpen, FaCompass } from "react-icons/fa";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -14,6 +14,7 @@ const navItems = [
   { label: "Read", path: "/read", icon: FaBookOpen, matchPrefix: true },
   { label: "Bookmarks", path: "/bookmarks", icon: FaBookmark, matchPrefix: false },
   { label: "Duas", path: "/dua", icon: FaPray, matchPrefix: false },
+  { label: "Qibla", path: "/qibla", icon: FaCompass, matchPrefix: false },
   { label: "Roadmap", path: "/roadmap", icon: FaRoad, matchPrefix: false },
   { label: "About", path: "/about", icon: FaInfoCircle, matchPrefix: false },
 ];
